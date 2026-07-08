@@ -1,40 +1,38 @@
 ThisBuild / tlBaseVersion := "0.1"
 ThisBuild / organization := "org.polyvariant"
 ThisBuild / organizationName := "Polyvariant"
-ThisBuild / startYear := Some(2022)
+ThisBuild / startYear := Some(2026)
 ThisBuild / licenses := Seq(License.Apache2)
-ThisBuild / developers := List( /* tlGitHubDev() */ )
-ThisBuild / tlSonatypeUseLegacyHost := false
+ThisBuild / developers := List(tlGitHubDev("kubukoz", "Jakub Kozłowski"))
 
-def crossPlugin(x: sbt.librarymanagement.ModuleID) = compilerPlugin(x.cross(CrossVersion.full))
-
-val compilerPlugins = List(
-  crossPlugin("org.polyvariant" % "better-tostring" % "0.3.17")
+ThisBuild / githubWorkflowPublishTargetBranches := Seq(
+  RefPredicate.Equals(Ref.Branch("main")),
+  RefPredicate.StartsWith(Ref.Tag("v")),
 )
 
-val Scala213 = "2.13.8"
-
-ThisBuild / scalaVersion := Scala213
-
-Global / onChangedBuildSource := ReloadOnSourceChanges
-
+ThisBuild / scalaVersion := "3.3.8"
+ThisBuild / tlJdkRelease := Some(11)
 ThisBuild / tlFatalWarnings := false
-ThisBuild / tlFatalWarningsInCi := false
+ThisBuild / resolvers += Resolver.sonatypeCentralSnapshots
+
+ThisBuild / mergifyStewardConfig ~= (_.map(_.withMergeMinors(true)))
 
 val commonSettings = Seq(
-  libraryDependencies ++= compilerPlugins
+  scalacOptions ++= Seq(
+    "-no-indent",
+    "-Wunused:all",
+  ),
+  libraryDependencies ++= Seq(
+    "org.scalameta" %%% "munit" % "1.2.0" % Test
+  ),
 )
 
-lazy val core = project
+lazy val core = crossProject(JVMPlatform, JSPlatform, NativePlatform)
+  .crossType(CrossType.Pure)
+  .in(file("core"))
   .settings(
-    name := "todo-core",
+    name := "library-template",
     commonSettings,
   )
 
-lazy val root = project
-  .in(file("."))
-  .aggregate(core)
-  .settings(
-    Compile / doc / sources := Seq()
-  )
-  .enablePlugins(NoPublishPlugin)
+lazy val root = tlCrossRootProject.aggregate(core)
