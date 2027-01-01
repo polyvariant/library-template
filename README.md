@@ -31,8 +31,14 @@ Scala Steward, and Mergify wired up.
 
 ## Publishing
 
-Tag a release (`git tag v0.1.0 && git push --tags`); CI runs `tlCiRelease`. This needs the
-usual sbt-typelevel secrets configured on the repo: `PGP_SECRET`, `PGP_PASSPHRASE`,
+For the first release, push a tag: `git tag v0.1.0 && git push origin v0.1.0`. CI then runs
+`tlCiRelease`.
+
+After that, in public repositories, a monthly "Suggested release" issue lists any unreleased changes.
+Comment `/release` on it (you need write access) to create that patch release. For any other version,
+push a tag as above.
+
+Publishing needs the usual sbt-typelevel secrets: `PGP_SECRET`, `PGP_PASSPHRASE`,
 `SONATYPE_USERNAME`, `SONATYPE_PASSWORD`.
 
 ## License

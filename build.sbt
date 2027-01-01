@@ -10,7 +10,7 @@ ThisBuild / githubWorkflowPublishTargetBranches := Seq(
   RefPredicate.StartsWith(Ref.Tag("v")),
 )
 
-ThisBuild / scalaVersion := "3.3.8"
+ThisBuild / scalaVersion := "3.3.9"
 ThisBuild / tlJdkRelease := Some(11)
 ThisBuild / tlFatalWarnings := false
 ThisBuild / resolvers += Resolver.sonatypeCentralSnapshots
@@ -23,7 +23,7 @@ val commonSettings = Seq(
     "-Wunused:all",
   ),
   libraryDependencies ++= Seq(
-    "org.scalameta" %%% "munit" % "1.2.0" % Test
+    "org.scalameta" %%% "munit" % "1.3.7" % Test
   ),
 )
 
